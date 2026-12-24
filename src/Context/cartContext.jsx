@@ -1,55 +1,88 @@
-import React, { useState } from "react";
-import SearchFilter from "../components/SearchFilter";
-import CategoryFilter from "../components/CategoryFilter";
-import ProductCart from "../components/ProductCart";
+import React, { createContext, useContext, useState } from "react";
+import { initialProducts } from "../Data/product";
 
-import { useCart } from "../context/CartContext";
+const CartContext = createContext();
 
-const ProductList = () => {
-  const { products } = useCart();
+export const CartProvider = ({ children }) => {
+  const [products] = useState(initialProducts);
+  const [cart, setCart] = useState([]);
 
-  const [searchTerm, setSearchTerm] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState("ALL");
+  // Add product to cart
+  const addToCart = (product) => {
+    if (!product) return;
 
-  const filterProducts = products.filter((item) => {
-    const matchesSearch =
-      item.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      item.description.toLowerCase().includes(searchTerm.toLowerCase());
+    setCart((prevCart) => {
+      const existingItem = prevCart.find(
+        (item) => item.id === product.id
+      );
 
-    const matchesCategory =
-      selectedCategory === "ALL" || item.category === selectedCategory;
+      if (existingItem) {
+        return prevCart.map((item) =>
+          item.id === product.id
+            ? { ...item, quantity: item.quantity + 1 }
+            : item
+        );
+      }
 
-    return matchesSearch && matchesCategory;
-  });
+      return [...prevCart, { ...product, quantity: 1 }];
+    });
+  };
+
+  // Remove product or decrease quantity
+  const removeFromCart = (id, removeAll = false) => {
+    setCart((prevCart) => {
+      return prevCart
+        .map((item) => {
+          if (item.id === id) {
+            if (removeAll || item.quantity === 1) {
+              return null;
+            }
+
+            return {
+              ...item,
+              quantity: item.quantity - 1,
+            };
+          }
+
+          return item;
+        })
+        .filter(Boolean);
+    });
+  };
+
+  // Clear entire cart
+  const clearCart = () => {
+    setCart([]);
+  };
+
+  // Calculate cart count
+  const cartCount = cart.reduce(
+    (total, item) => total + item.quantity,
+    0
+  );
+
+  // Calculate cart total
+  const cartTotal = cart.reduce(
+    (total, item) =>
+      total + Number(item.price) * item.quantity,
+    0
+  );
 
   return (
-    <>
-      <div className="container mx-auto px-4 md:px-8 pt-8">
-
-        <SearchFilter
-          searchTerm={searchTerm}
-          setSearchTerm={setSearchTerm}
-        />
-
-        <CategoryFilter
-          selectedCategory={selectedCategory}
-          setSelectedCategory={setSelectedCategory}
-        />
-
-        <h2 className="text-2xl font-extrabold mx-auto px-4 md:px-4 pt-4">
-          Featured Gear ({products.length} Items)
-        </h2>
-
-        <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 justify-center items-center">
-
-          {filterProducts.map((item, index) => (
-            <ProductCart key={index} Product={item} />
-          ))}
-
-        </div>
-      </div>
-    </>
+    <CartContext.Provider
+      value={{
+        products,
+        cart,
+        cartCount,
+        cartTotal,
+        addToCart,
+        removeFromCart,
+        clearCart,
+      }}
+    >
+      {children}
+    </CartContext.Provider>
   );
 };
 
-export default ProductList;
+export const useCart = () => useContext(CartContext);

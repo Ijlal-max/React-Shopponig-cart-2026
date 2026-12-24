@@ -1,54 +1,81 @@
 import React from "react";
+import { useCart } from "../context/cartcontext";
 import { Link } from "react-router-dom";
 
-import { ShoppingCart } from "lucide-react";
+import { ShoppingCart, Eye } from "lucide-react";
+import { toast } from "react-toastify";
 
-import { useCart } from "../context/CartContext";
+const ProductCard = ({ Product }) => {
 
-const ProductCard = ({ product }) => {
   const { addToCart } = useCart();
+
+  const handleAddToCart = () => {
+    addToCart(Product);
+
+    toast.success(`${Product.name} added to cart!`, {
+      position: "top-right",
+      autoClose: 2000,
+      theme: "dark",
+    });
+  };
+
   return (
-    <>
-      <div className="bg-gray-900 rounded-2xl shadow-xl overflow-hidden flex flex-col h-full transition duration-500 transform border border-gray-800 group hover:scale-[1.03] hover:shadow-orange-900/40">
-        <Link
-          to={`/product/${product.id}`}
-          className="relative cursor-pointer overflow-hidden"
-        >
-          <img
-            src={product.image}
-            alt={product.name}
-            className="w-full h-56 object-cover object-center transition duration-500 group-hover:scale-110 group-hover:opacity-90"
-          />
-          <div className="absolute bottom-0 left-0 bg-orange-600/95 text-white px-5 py-2 text-xl font-extrabold rounded-tr-xl shadow-lg">
-            ₹{product.price.toFixed(2)}
-          </div>
-        </Link>
+    <div className="bg-gray-900 rounded-2xl overflow-hidden shadow-xl border border-gray-800 hover:border-orange-500 transition duration-300 group">
 
-        <div className="p-5 flex flex-col grow">
-          <Link to={`/product/${product.id}`}>
-            <h3 className="text-2xl font-extrabold text-white mb-2 cursor-pointer hover:text-orange-400 transition duration-200 line-clamp-1">
-              {product.name}
-            </h3>
-          </Link>
+      <div className="relative overflow-hidden">
 
-          <p className="text-gray-400 text-sm mb-4 line-clamp-3">
-            {product.description}
-          </p>
-          <div className="flex items-center text-xs text-gray-500 mb-4">
-            <span className="px-3 py-1 bg-gray-800 border border-gray-700 rounded-full font-semibold">
-              {product.category}
-            </span>
-          </div>
+        <img
+          src={Product.image}
+          alt={Product.name}
+          className="w-full h-64 object-cover group-hover:scale-110 transition duration-500"
+        />
+
+        <span className="absolute top-3 left-3 bg-orange-600 text-white px-3 py-1 rounded-full text-sm font-bold">
+          {Product.category}
+        </span>
+
+      </div>
+
+      <div className="p-5">
+
+        <h3 className="text-xl font-bold text-white mb-2 line-clamp-1">
+          {Product.name}
+        </h3>
+
+        <p className="text-gray-400 text-sm mb-4 line-clamp-2">
+          {Product.description}
+        </p>
+
+        <div className="flex justify-between items-center mb-5">
+
+          <span className="text-2xl font-extrabold text-orange-400">
+            ₹{Number(Product.price).toFixed(2)}
+          </span>
+
+        </div>
+
+        <div className="flex gap-3">
 
           <button
-          onClick={()=>addToCart(product)}
-           className="max-auto w-full py-3 bg-orange-600 text-white font-bold rounded-full shadow-lg shadow-orange-800/50 cursor-pointer hover:bg-orange-700 transition duration-300 flex items-center justify-center space-x-2 transform hover:ring-4 hover:ring-pink-600/50 uppercase tracking-wider">
+            onClick={handleAddToCart}
+            className="flex-1 py-3 bg-orange-600 text-white font-bold rounded-xl hover:bg-orange-700 transition flex items-center justify-center gap-2"
+          >
             <ShoppingCart className="w-5 h-5" />
-            <span>Add to Cart</span>
+            Add to Cart
           </button>
+
+          <Link
+            to={`/product/${Product.id}`}
+            className="p-3 bg-gray-800 text-orange-400 rounded-xl hover:bg-gray-700 transition"
+          >
+            <Eye className="w-6 h-6" />
+          </Link>
+
         </div>
+
       </div>
-    </>
+
+    </div>
   );
 };
 

@@ -1,10 +1,8 @@
-import React from "react";
-
-import { useCart } from "../context/CartContext";
+import { useCart } from "../context/cartcontext";
 import { Link } from "react-router-dom";
 import CartItem from "../components/CartItem";
 
-import { ShoppingCart, ChevronLeft, Zap } from "lucide-react";
+import { ChevronLeft, Zap } from "lucide-react";
 
 const Cart = () => {
   const { cart, cartTotal, cartCount } = useCart();
