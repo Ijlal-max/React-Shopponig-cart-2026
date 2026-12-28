@@ -4,7 +4,7 @@ import SearchFilter from "../components/SearchFilter";
 import CategoryFilter from "../components/CategoryFilter";
 import ProductCart from "../components/ProductCart";
 
-import { useCart } from "../context/cartcontext";
+import { useCart } from "../Context/cartContext";
 
 const ProductList = () => {
 

@@ -1,4 +1,4 @@
-import { useCart } from "../context/cartcontext";
+import { useCart } from "../Context/cartContext";
 import { Link } from "react-router-dom";
 import CartItem from "../components/CartItem";
 

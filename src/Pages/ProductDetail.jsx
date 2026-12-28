@@ -11,7 +11,7 @@ import {
   Zap,
 } from "lucide-react";
 
-import { useCart } from "../context/cartcontext";
+import { useCart } from "../Context/cartContext";
 
 const ProductDetail = () => {
 
@@ -60,7 +60,7 @@ const ProductDetail = () => {
           <img
             src={product.image}
             alt={product.name}
-            className="w-full max-w-[400px] h-[400px] object-cover rounded-2xl shadow-2xl border-4 border-gray-800"
+            className="w-full max-w-100 h-100 object-cover rounded-2xl shadow-2xl border-4 border-gray-800"
           />
 
         </div>

@@ -1,5 +1,5 @@
 import React from "react";
-import { useCart } from "../context/cartcontext";
+import { useCart } from "../Context/cartContext";
 import { Link } from "react-router-dom";
 
 import { ShoppingCart, Eye } from "lucide-react";

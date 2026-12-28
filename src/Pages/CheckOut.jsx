@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 
-import { useCart } from "../context/cartcontext";
+import { useCart } from "../Context/cartContext";
 import OrderConfirmation from "./OrdeConfirmation";
 
 import { Package, MapPin } from "lucide-react";
