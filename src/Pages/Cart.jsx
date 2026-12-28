@@ -1,6 +1,6 @@
 import { useCart } from "../Context/cartContext";
 import { Link } from "react-router-dom";
-import CartItem from "../components/CartItem";
+import Cartitem from "../components/Cartitem.jsx";
 
 import { ChevronLeft, Zap } from "lucide-react";
 
