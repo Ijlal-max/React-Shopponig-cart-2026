@@ -1,6 +1,6 @@
 import { useCart } from "../Context/cartContext";
 import { Link } from "react-router-dom";
-import CarItem from "../components/CartItem.jsx";
+import CartItem from "../components/CartItem.jsx";
 import { ChevronLeft, Zap } from "lucide-react";
 
 const Cart = () => {
@@ -25,8 +25,8 @@ const Cart = () => {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
         <div className="lg:col-span-2 space-y-4">
           {cart.length > 0 ? (
-            cart.map((Item) => (
-              <CarItem key={Item.id} item={Item} />
+            cart.map((item) => (
+              <CartItem key={item.id} item={item} />
             ))
           ) : (
             <p className="text-gray-400 text-lg">
